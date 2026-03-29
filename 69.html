@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<title>Rotate the World</title>
+<link rel="stylesheet" href="js/style.css">
+<style>
+  .foreground {
+    fill: none;
+    stroke: var(--c2);
+    stroke-width: 1px;
+    pointer-events: all;
+    cursor: -webkit-grab;
+    cursor: -moz-grab;
+  }
+
+  /* .foreground.zooming {
+    cursor: -webkit-grabbing;
+    cursor: -moz-grabbing;
+  } */
+
+  .graticule {
+    fill: none;
+    stroke: var(--c2);
+    stroke-width: .5px;
+    stroke-dasharray: 2, 2;
+  }
+
+  .land {
+    fill: var(--c2);
+    stroke: none;
+  }
+
+  .mesh {
+    stroke: var(--c1);
+    stroke-width: .5px;
+    fill: none;
+  }
+</style>
+
+<div id="map">
+
+</div>
+
+
+<script src="js/d3v3.js"></script>
+<script src="js/d3.geo.projection.min.js"></script>
+<script src="js/topojson.js"></script>
+<!-- <script src="js/app.min.js"></script> -->
+<script>
+  !function () {
+    function atanT(t, n, e) {
+      let a = t.translate()
+      let o =
+        Math.atan2(n[1] - a[1], n[0] - a[0])
+        - Math.atan2(e[1] - a[1], e[0] - a[0]);
+      return [Math.cos(o / 2), 0, 0, Math.sin(o / 2)]
+    }
+    function invertN(t, n) {
+      var e = t.invert(n);
+      return e && isFinite(e[0]) && isFinite(e[1]) && coscos(e)
+    }
+    function cosSin(t) {
+      let n = .5 * t[0] * d
+        , e = .5 * t[1] * d
+        , a = .5 * t[2] * d
+        , o = Math.sin(n)
+        , r = Math.cos(n)
+        , c = Math.sin(e)
+        , i = Math.cos(e)
+        , s = Math.sin(a)
+        , l = Math.cos(a);
+      return [r * i * l + o * c * s, o * i * l - r * c * s, r * c * l + o * i * s, r * i * s - o * c * l]
+    }
+    function dainyu(t, n) {
+      let e = t[0]
+        , a = t[1]
+        , o = t[2]
+        , r = t[3]
+        , c = n[0]
+        , i = n[1]
+        , s = n[2]
+        , l = n[3];
+      return [e * c - a * i - o * s - r * l, e * i + a * c + o * l - r * s, e * s - a * l + o * c + r * i, e * l + a * s - o * i + r * c]
+    }
+    function o(t, n) {
+      if (t && n) {
+        let e = listlist(t, n)
+        let a = Math.sqrt(plpl(e, e))
+        let o = .5 * Math.acos(Math.max(-1, Math.min(1, plpl(t, n))))
+        let r = Math.sin(o) / a;
+        return a && [Math.cos(o), e[2] * r, -e[1] * r, e[0] * r]
+      }
+    }
+
+    function atanY(t) {
+      return [Math.atan2(2 * (t[0] * t[1] + t[2] * t[3]), 1 - 2 * (t[1] * t[1] + t[2] * t[2])) * h, Math.asin(Math.max(-1, Math.min(1, 2 * (t[0] * t[2] - t[3] * t[1])))) * h, Math.atan2(2 * (t[0] * t[3] + t[1] * t[2]), 1 - 2 * (t[2] * t[2] + t[3] * t[3])) * h]
+    }
+    function coscos(t) {
+      let n = t[0] * d
+      let e = t[1] * d
+      let a = Math.cos(e);
+      return [a * Math.cos(n), a * Math.sin(n), Math.sin(e)]
+    }
+    function plpl(t, n) {
+      for (var e = 0, a = t.length, o = 0; a > e; ++e)
+        o += t[e] * n[e];
+      return o
+    }
+    function listlist(t, n) {
+      return [t[1] * n[2] - t[2] * n[1], t[2] * n[0] - t[0] * n[2], t[0] * n[1] - t[1] * n[0]]
+    }
+    function forfor(t) {
+      for (var n = 0, e = arguments.length, a = []; ++n < e;)
+        a.push(arguments[n]);
+      var o = d3.dispatch.apply(null, a);
+      return o.of = function (n, e) {
+        return function (a) {
+
+          var r = a.sourceEvent = d3.event
+          o[a.type].apply(n, e)
+
+        }
+      },
+        o
+    }
+
+    let d = Math.PI / 180
+    let h = 180 / Math.PI
+
+    d3.geo.zoom = function () {
+      function s(t) {
+        v++ || t({
+          type: "zoomstart"
+        })
+      }
+      function l(t) {
+        t({
+          type: "zoom"
+        })
+      }
+      let h
+
+      //ズーム時の掴んだ場所の記録
+      let v = 0
+
+      let g = forfor(m, "zoomstart", "zoom", "zoomend")
+
+      //letにできない　再宣言の可能性
+      var m = d3.behavior
+        .zoom()
+        .on("zoomstart", function () {
+          let r = d3.mouse(this)
+          let i = cosSin(h.rotate())
+          let u = invertN(h, r);
+
+          //並行ドラッグ
+          u && (p = u),
+            M.call(m, "zoom", function () {
+              h.scale(z.k = d3.event.scale);
+              let e = d3.mouse(this)
+              let s = o(p, invertN(h, e));
+              h.rotate(z.r = atanY(i = s ? dainyu(i, s) : dainyu(atanT(h, r, e), i))),
+                //回転制御
+                r = e,
+                l(g.of(this, arguments))
+            }),
+            s(g.of(this, arguments))
+        }),
+        M = m.on,
+        z = {
+          r: [0, 0, 0],
+          k: 1
+        }
+      return m.rotateTo =
+        m.projection = function (t) {
+          return arguments.length ? (
+            h = t,
+            z = {
+              k: h.scale()
+            },
+            m.scale(z.k)) : h
+        },
+        d3.rebind(m, g, "on")
+    }
+  }(),
+
+    function () {
+      function meta(t, n, e) {
+
+        //経緯線
+        t.append("path")
+          .datum(d3.geo.graticule())
+          .attr("class", "graticule")
+        
+        //輪郭
+        t.append("path").datum({
+          type: "Sphere"
+        })
+        //経緯線　海
+          .attr("class", "foreground")
+      }
+      function earth(t, n) {
+        return d3.geo.orthographic()
+          .precision(.5)
+          .clipAngle(90)
+          .clipExtent([[-1, -1], [t + 1, n + 1]])
+          .translate([t / 2, n / 2]).scale(t / 2 - 10)
+          .rotate([0, -30])
+      }
+      let e = 180 / Math.PI
+      let svgWidth = window.innerWidth
+      let svgHeight = window.innerHeight
+      let r = d3.dispatch("world")
+      let c = -1;
+
+      d3.selectAll("#map")
+        .data([
+          earth(svgWidth, svgHeight)
+            //地球儀の大きさ　幅駆動
+            // .scale(245)
+            .translate([svgWidth / 2, .56 * svgHeight])
+        ])
+        //描画?
+        .append("svg")
+        .attr("width", svgWidth)
+        .attr("height", svgHeight)
+        .each(function (n) {
+          let e = d3.geo.path().projection(n)
+          let a = d3.select(this)
+            .call(meta, e, !0);
+          a.selectAll(".foreground")
+            .call(d3.geo.zoom()
+              .projection(n)
+              .scaleExtent([.7 * n.scale(), 10 * n.scale()])
+              .on("zoom.redraw", function () {
+                a.selectAll("path")
+                  .attr("d", e)
+              })),
+            r.on("world." + ++c, function () {
+              //初期化処理?
+              a.selectAll("path")
+                .attr("d", e)
+            })
+        }),
+
+
+
+        //描画
+        d3.json("json/world-110m.json", function (t, n) {
+          d3.selectAll("svg")
+            .insert("path", ".foreground")
+            .datum(topojson.feature(n, n.objects.land))
+            .attr("class", "land"),
+
+            //国境線
+            d3.selectAll("svg")
+              .insert("path", ".foreground")
+              .datum(topojson.mesh(n, n.objects.countries))
+              .attr("class", "mesh"),
+
+            r.world()
+        })
+    }();
+
+</script>

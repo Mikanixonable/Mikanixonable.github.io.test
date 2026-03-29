@@ -1,0 +1,310 @@
+<html>
+
+<head>
+  <title>月面植物園</title>
+  <meta content="トップページ" lang="ja">
+</head>
+<!-- <link rel="stylesheet" href="js/style.css"> -->
+<style>
+  body {
+    background-image: url("topography.svg");
+    background-color: #637993;
+    color: #f7e9d5;
+    padding: 1em;
+    margin: 0em;
+    font-size: 1em;
+
+    /*スクロールバー非表示（IE・Edge）*/
+    -ms-overflow-style: none;
+    /*スクロールバー非表示（Firefox）*/
+    scrollbar-width: none;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  a {
+    color: #a5ddf5;
+  }
+
+  body::-webkit-scrollbar {
+    display: none;
+  }
+
+  p {
+    margin: 0em;
+    padding: 0em;
+  }
+
+  .icons {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .icons a{
+    margin-right: 1em;
+  }
+
+  .box {
+    background-color: #00031f7c;
+    padding: 1em;
+    margin-bottom: 1em;
+  }
+
+  .btncon {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .btncon .box {
+    margin-right: 1em;
+    margin-bottom: 1em;
+    padding: 0;
+  }
+
+  h2 {
+    margin-top: 0em;
+  }
+
+  h3 {
+    margin-bottom: 0em;
+  }
+</style>
+
+<body>
+  <!-- <h1>月面植物園</h1> -->
+
+  <div class="header">
+    <div style="width: 15em;"> <img src="icon2/title2.png" alt="title" width="100%"></div>
+    <p>みかぶるのホームページ</p>
+  </div>
+
+  <div class="icons" id="con">
+    <!-- sns icons -->
+  </div>
+
+  <div class="btncon">
+    <div class="box" onclick="audio(1)">ミクボタン</div>
+    <div class="box" onclick="audio(2)">ねう</div>
+    <div class="box" onclick="audio(3)">Mazurek Dąbrowskiego</div>
+    <div class="box" onclick="audio(4)">ねこーっ</div>
+    <div class="box" onclick="audio(5)">ねこねこ</div>
+    <div class="box" onclick="audio(6)">にゃう</div>
+    <div class="box" onclick="audio(7)">ぬいー</div>
+  </div>
+
+  <div class="box">
+    <a href="https://bento.me/miku">その他SNSなど↗</a>
+  </div>
+  <div class="box">
+    <p>
+      2016年ごろからネット上で
+      <a href="https://www.pixiv.net/users/20149051">絵↗</a>や
+      <a href="https://soundcloud.com/mikanixonable">曲↗</a>や
+      <a href="https://kakuyomu.jp/users/Eustralopithecus">小説↗</a>や
+      <a href="https://www.nicovideo.jp/user/60514629/video">動画↗</a>
+      などを投稿しています。人に言及されると喜びます。最近は
+      <a href="4.html">フォント</a>を作っています
+    </p>
+  </div>
+
+  <div class="box">
+    <p>連絡: mikanixonable1@gmail.com</p>
+  </div>
+
+  <div class="box">
+    <h2>サイト内コンテンツ</h2>
+    <h3>フォント等</h3>
+    <a href="4.html">異形明朝シリーズ一覧</a><br>
+    <a href="18.html">AI生成フォントシリーズのデモページ</a><br>
+
+    <h3>イラスト等</h3>
+    <a href="5.html">イラストランダム閲覧</a><br>
+    <a href="7.html">イラスト</a><br>
+    <a href="6.html">二次絵</a><br>
+    <a href="6.html">非二次絵</a><br>
+
+    <h3>写真</h3>
+    <a href="8.html">駅構造情報</a><br>
+
+    <h3>数学</h3>
+    <a href="82.html">Weierstrass-Riemann function variables 2</a><br>
+    <a href="88.html">ジュリア集合ランダム表示</a><br>
+
+    <h3>他</h3>
+    <a href="16.html">エリディアン時計</a><br>
+    <a href="21.html">インターネット目録</a><br>
+    <a href="100.html">旧トップページ(より包括的な各SNSへのリンクあり)</a><br>
+  </div>
+
+  <div class="box">
+    <p>相互リンク</p>
+    <a href="https://haxibami.net">haxibami.net</a><br>
+    <a href="https://sno2wman.net">sno2wman.net</a><br>
+    <a href="https://fabon.info">fabon.info</a><br>
+    <a href="https://ideoaves.github.io">ideoaves.github.io</a><br>
+  </div>
+
+  <div class="box">
+    ねこーっ
+  </div>
+
+  <div class="box">
+    バナー<br>
+    <a href="https://mikanixonable.github.io">
+      <img src="https://mikanixonable.github.io/banner.png" width="200" height="40" alt="人造日本人" />
+    </a>
+    <br>
+    <p>
+      &lt;a href="https://mikanixonable.github.io"&gt;
+      &lt;img src="https://mikanixonable.github.io/banner.png"
+      width="200"
+      height="40" alt="月面植物園" /&gt;
+      &lt;/a&gt;
+    </p>
+
+    このサイトはリンクフリーです
+  </div>
+  <div class="box">
+    <p> <a href="1.html">サイトマップ</a></p>
+  </div>
+
+  <div class="box">
+    ランダムギャラリー
+    <input type="button" onclick="randomGallery()" value="更新">
+    <span id="gallery1"></span>
+  </div>
+
+
+
+  <div class="box">
+    FFの個人サイトリスト<br>
+    <a href="https://qmainconts.dev/">qmainconts.dev/</a><br>
+    <a href="https://haxibami.net/">haxibami.net/</a><br>
+    <a href="https://ideoaves.github.io/">ideoaves.github.io/</a><br>
+    <a href="https://sno2wman.net/">sno2wman.net/</a><br>
+    <a href="https://gainencomphand.pages.dev/">gainencomphand.pages.dev/</a><br>
+    <a href="https://sapporo-posse.com/">sapporo-posse.com/</a><br>
+    <a href="https://yuuri3.github.io/">yuuri3.github.io/</a><br>
+    <a href="http://www2s.biglobe.ne.jp/~masamich/index.html">http://www2s.biglobe.ne.jp/~masamich/index.html</a><br>
+    <a href="http://ziphil.com/">http://ziphil.com/</a><br>
+    <a href="https://ziphil.com/other/other/11.html">ziphil.com/other/other/11.html</a><br>
+    <a href="https://foldr.moe/">foldr.moe/</a><br>
+    <a href="https://foldr.moe/harp/">foldr.moe/harp/</a><br>
+    <a href="http://nymwa.net/">http://nymwa.net/</a><br>
+    <a href="https://neriko.net/">neriko.net/</a><br>
+    <a href="https://sksat.net">sksat.net</a><br>
+    <a href="https://ransewhale.net/">ransewhale.net/</a><br>
+    <a href="https://kitakami7kouren.jimdofree.com/">kitakami7kouren.jimdofree.com/</a><br>
+    <a href="http://blz.x0.com/">http://blz.x0.com/</a><br>
+    <a href="https://hundredburger.com/">hundredburger.com/</a><br>
+    <a href="https://haibala.com/">haibala.com/</a><br>
+    <a href="https://yuchiki.github.io/">yuchiki.github.io/</a><br>
+    <a href="https://kepeken.github.io/">kepeken.github.io/</a><br>
+    <a href="https://reirisono.github.io/">reirisono.github.io/</a><br>
+    <a href="https://haar-you.github.io/">haar-you.github.io/</a><br>
+    <a href="https://enden-nix.github.io/">enden-nix.github.io/</a><br>
+    <a href="https://kusakabeworks.net/">kusakabeworks.net/</a><br>
+    <a href="https://sozysozbot.github.io/">sozysozbot.github.io/</a><br>
+    <a href="https://skytomo221.github.io/">skytomo221.github.io/</a><br>
+    <a href="https://tachibana51.github.io/">tachibana51.github.io/</a><br>
+    <a href="https://gfngfn.github.io/ja/">gfngfn.github.io/ja/</a><br>
+    <a href="https://notolyte.github.io/pensee/">notolyte.github.io/pensee/</a><br>
+    <a href="http://ximco.jp/">http://ximco.jp/</a><br>
+    <a href="https://kuina.ch/">kuina.ch/</a><br>
+    <a href="https://kawane.icu/">kawane.icu/</a><br>
+    <a href="http://kanto.me/xeno/">http://kanto.me/xeno/</a><br>
+    <a href="https://fabon.info/">fabon.info/</a><br>
+    <a href="https://ofni.necocen.info">ofni.necocen.info</a><br>
+    <a href="https://machinery-tomoko.com/">machinery-tomoko.com/</a><br>
+    <a href="http://souzoumap.starfree.jp/">http://souzoumap.starfree.jp/</a><br>
+    <a href="https://alz.jp/221b/index.html">alz.jp/221b/index.html</a><br>
+    <a href="http://pref-karafuto.net/Index.html">http://pref-karafuto.net/Index.html</a><br>
+    <a href="https://sites.google.com/site/syxobo/">sites.google.com/site/syxobo/</a><br>
+    <a href="https://sites.google.com/site/moyacilang/">sites.google.com/site/moyacilang/</a><br>
+    <a href="https://sites.google.com/site/faraspalt/">sites.google.com/site/faraspalt/</a><br>
+    <a href="https://tomohironakano.com/tomohiro-nakano">tomohironakano.com/tomohiro-nakano</a><br>
+    <a href="https://strv.dev/">strv.dev/</a><br>
+    <a href="https://nbrkdrnfnht.zatunen.com/">nbrkdrnfnht.zatunen.com/</a><br>
+  </div>
+</body>
+<script>
+
+  function audio(num) {
+    let music = new Audio(num + '.mp3');
+    music.currentTime = 0;
+    music.play();
+  }
+
+  randomGallery()
+  function randomGallery() {
+    let gallery1 = document.getElementById("gallery1")
+    let imgnum = Math.floor(Math.random() * 540) + 1
+    let html1 = ""
+    html1 += `<p><a href=\"5.html?n=${imgnum}\">作品${imgnum}詳細</a><\p>`
+
+    html1 += `<img src=\"illusts/${imgnum}.png\" alt=\"\" width=\"100%\">`;
+
+    gallery1.innerHTML = html1
+  }
+
+  function sns(name) {
+    let snsdic = {
+      "twitter": "https://twitter.com/Mikanixonable",
+      "twitter2": "https://twitter.com/botseikatu",
+      "twitter3": "https://twitter.com/Unicode_pod",
+      "nisoho": "https://twitter.com/nisoho",
+      "twitter4": "https://twitter.com/Eustralo",
+      "discord": "https://discord.com/users/396122233698910218",
+      "kakuyomu": "https://kakuyomu.jp/users/Eustralopithecus",
+      "mstdn": "https://mstdn.jp/@Mikanixonable",
+      "misskey": "https://misskey.io/@Mikanixonable",
+      "pixiv": "https://www.pixiv.net/users/20149051/illustrations",
+      "soundcloud": "https://soundcloud.com/mikanixonable",
+      "keybase": "https://keybase.io/mikanixonable",
+      "instagram": "https://www.instagram.com/mikanixonable/",
+      "youtube": "https://www.youtube.com/channel/UCQ02LvaZAbZAgAWBN5pYniA",
+      "github": "https://github.com/Mikanixonable",
+      "spotify": "https://open.spotify.com/user/cjsdijim4zllci0624b1wbak2",
+      "niconico": "https://www.nicovideo.jp/user/60514629/video",
+      "vrchat": "https://vrchat.com/home/user/usr_37713f32-f424-4242-86c2-b8cb7bcc2b3b",
+      "tiktok": "https://www.tiktok.com/@mikanixonable",
+      "tumblr": "https://mikanixonable.tumblr.com/",
+      "calckey": "https://calckey.jp/@Mikanixonable",
+      "hatena": "https://mikanixonable.hatenablog.com/",
+      "bookmeter": "https://bookmeter.com/users/1292458",
+
+      "odaibako": "https://odaibako.net/u/Mikanixonable",
+
+      "marshmallow": "https://marshmallow-qa.com/mikanixonable",
+      "twicass": "https://twitcasting.tv/mikanixonable",
+      "artstation": "https://www.artstation.com/mikanixonable",
+      "seiga": "https://seiga.nicovideo.jp/user/illust/60514629",
+      "peing": "https://peing.net/ja/mikanixonable",
+      "askfm": "https://ask.fm/Mikanixonable",
+    }
+    return `<a href=${snsdic[name]}><div class=\"box\" style=\" background-image: url(icon2/${name}.png); background-size: 100%;\"></div></a>`
+  }
+
+
+  let con = document.getElementById("con")
+  let html2 = ""
+  html2 += sns("misskey")
+  html2 += sns("pixiv")
+  html2 += sns("github")
+  html2 += sns("twitter")
+  html2 += sns("tumblr")
+  html2 += sns("niconico")
+  html2 += sns("vrchat")
+  html2 += sns("hatena")
+  html2 += sns("youtube")
+  html2 += sns("spotify")
+  html2 += sns("keybase")
+  html2 += sns("bookmeter")
+  html2 += sns("kakuyomu")
+  html2 += sns("discord")
+  con.innerHTML = html2
+</script>
+
+</html>

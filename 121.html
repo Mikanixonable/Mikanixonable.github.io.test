@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>link maker</title>
+</head>
+<style>
+    body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    textarea {
+        resize: none;
+        line-height: 1.5;
+        width: 100%;
+        padding: 10;
+    }
+</style>
+
+<body>
+    <p>html用</p>
+    https://hoge -> &lt;a href="hoge">hoge&lt;/a>&lt;br>
+
+    <textarea rows='1' oninput="fit(this),convert('<a href=\'q\'>n</a><br>',this,'output1')"></textarea>
+    <textarea id="output1" rows='1'></textarea>
+
+    <p>markdown用</p>
+    https://hoge -> [hoge](https://hoge)
+
+
+    <textarea rows='1' oninput="fit(this),convert('[n](q)',this,'output2')"></textarea>
+    <textarea id="output2" rows='1'></textarea>
+</body>
+<script>
+    function convert(pattern, input, output) {
+        let str = ""
+        let rows = input.value.split("\n")
+        for (let i = 0; i < rows.length; i++) {
+            str += pattern
+            .replaceAll("q", rows[i])
+            .replaceAll("n", rows[i].replace("https://", "")
+            .replace(" ",""))
+            if (i!==rows.length-1){
+                str += "\n"
+            }
+        }
+        let outtxt = document.getElementById(output)
+        outtxt.innerHTML = str
+        fit(outtxt)
+    }
+
+
+function fit (elem) {
+            let lineHeight = getComputedStyle(elem).lineHeight.replace(/[^-\d\.]/g, '');
+            // textarea要素に入力された値の行数
+            const lines = (elem.value + '\n').match(/\n/g).length;
+            // 高さを再計算
+            elem.style.height = lineHeight*lines+ 'px';
+    };
+</script>
+
+</html>

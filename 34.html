@@ -1,0 +1,63 @@
+<html>
+<html lang="ja">
+<head>
+<title>PE</title>
+<meta content="架空惑星の地球儀が自転する インタラクティブ要素なし" genre="3D"/>
+<script src="https://code.jquery.com/jquery-3.6.0.slim.js"></script>
+<script src="js/three.js"></script>
+</head>
+<body>
+<canvas height="1800" id="canvas" style="width: 900px; height: 900px;" width="1800"></canvas>
+</body>
+<script>
+  $(function () {
+    //基本設定
+    var width = 900;
+    var height = 900;
+
+    var renderer = new THREE.WebGLRenderer({
+      canvas: document.querySelector("#canvas"),
+      alpha: true
+    });
+    renderer.setPixelRatio(window.devicePixelRatio);
+    renderer.setSize(width, height);
+    var scene = new THREE.Scene();
+
+    // カメラ設定
+    var camera = new THREE.PerspectiveCamera(3, width / height, 1, 10000);
+    camera.position.set(0, 0, 1000);
+
+    // ライト設定
+    ambientLight = new THREE.AmbientLight(0xffffff, 1.2);
+    hemisphereLight = new THREE.HemisphereLight(0xffffff, 0x4169e1, 0.0);
+    scene.add(hemisphereLight);
+    scene.add(ambientLight);
+
+    // 箱
+    var geometry = new THREE.SphereGeometry(10, 100, 100);
+
+    var loader = new THREE.TextureLoader();
+    var texture = loader.load('assets/PE.jpg');
+    // マテリアルにテクスチャーを設定
+    var material = new THREE.MeshStandardMaterial({
+      map: texture
+    });
+    var box = new THREE.Mesh(geometry, material);
+    scene.add(box);
+
+    // 実行
+    tick();
+
+    function tick() {
+      requestAnimationFrame(tick);
+
+      // 箱を回転させる
+      box.rotation.x += 0.0005;
+      box.rotation.y += 0.001;
+
+      // レンダリング
+      renderer.render(scene, camera);
+    };
+  });
+</script>
+</html></html>
